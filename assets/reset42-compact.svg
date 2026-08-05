@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 105" role="img" aria-labelledby="title desc">
+  <title id="title">RESET42</title>
+  <desc id="desc">RESET42 Wortmarke mit modularem grünen Symbol.</desc>
+  <defs>
+    <linearGradient id="left" x1="0" y1="84" x2="54" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#07513f"/><stop offset="1" stop-color="#2aa66f"/></linearGradient>
+    <linearGradient id="right" x1="50" y1="78" x2="98" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#15964f"/><stop offset="1" stop-color="#9be36e"/></linearGradient>
+    <linearGradient id="numbers" x1="330" y1="22" x2="405" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#72d967"/><stop offset="1" stop-color="#19a95a"/></linearGradient>
+    <radialGradient id="orb" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#efffdc"/><stop offset=".22" stop-color="#b8f58b"/><stop offset=".62" stop-color="#54c765"/><stop offset="1" stop-color="#17683d"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".32"/></filter>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g transform="translate(5 4) scale(.80)">
+    <path d="M56 29H39C22.5 29 12 40.4 12 56.5v20C12 92.6 23 103 39.5 103H60V84.5H41.5c-7.5 0-11.5-4.1-11.5-11.6V59.7c0-7.8 4.2-12.2 11.8-12.2H56V29Z" fill="url(#left)"/>
+    <path d="M60 14h20.5C97 14 108 24.5 108 40.6v20C108 76.8 97.4 87 80.9 87H60V68.6h18.8c7.5 0 11.2-4.2 11.2-11.6V43.7c0-7.7-4.1-11.2-11.7-11.2H60V14Z" fill="url(#right)"/>
+    <circle cx="60" cy="58.5" r="10" fill="#49c762" opacity=".22" filter="url(#glow)"/>
+    <circle cx="60" cy="58.5" r="7.6" fill="url(#orb)"/>
+  </g>
+  <text x="120" y="68" fill="#f1f4f1" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="330" letter-spacing="9">RESET</text>
+  <text x="297" y="68" fill="url(#numbers)" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="360" letter-spacing="5">42</text>
+</svg>

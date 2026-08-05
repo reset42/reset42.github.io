@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">RESET42 Icon</title>
+  <desc id="desc">Zwei modulare, ineinandergreifende Formen mit einem leuchtenden Punkt im Zentrum.</desc>
+  <defs>
+    <linearGradient id="left" x1="10" y1="95" x2="62" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07513f"/>
+      <stop offset="0.58" stop-color="#0b7657"/>
+      <stop offset="1" stop-color="#2aa66f"/>
+    </linearGradient>
+    <linearGradient id="right" x1="62" y1="88" x2="108" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15964f"/>
+      <stop offset="0.56" stop-color="#42bd5d"/>
+      <stop offset="1" stop-color="#9be36e"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="38%" cy="30%" r="72%">
+      <stop offset="0" stop-color="#efffdc"/>
+      <stop offset="0.18" stop-color="#b8f58b"/>
+      <stop offset="0.58" stop-color="#54c765"/>
+      <stop offset="1" stop-color="#17683d"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".38"/>
+    </filter>
+    <filter id="glow" x="-180%" y="-180%" width="460%" height="460%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g>
+    <path d="M56 29H39C22.5 29 12 40.4 12 56.5v20C12 92.6 23 103 39.5 103H60V84.5H41.5c-7.5 0-11.5-4.1-11.5-11.6V59.7c0-7.8 4.2-12.2 11.8-12.2H56V29Z" fill="url(#left)"/>
+    <path d="M60 14h20.5C97 14 108 24.5 108 40.6v20C108 76.8 97.4 87 80.9 87H60V68.6h18.8c7.5 0 11.2-4.2 11.2-11.6V43.7c0-7.7-4.1-11.2-11.7-11.2H60V14Z" fill="url(#right)"/>
+  </g>
+  <circle cx="60" cy="58.5" r="10.5" fill="#49c762" opacity=".24" filter="url(#glow)"/>
+  <circle cx="60" cy="58.5" r="8" fill="url(#orb)"/>
+  <circle cx="57.3" cy="55.7" r="2.25" fill="#fff" opacity=".55"/>
+</svg>

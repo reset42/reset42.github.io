@@ -1,215 +1,290 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="de" data-lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>reset42.de – OpenSource Showcase & Debugging mit Stil</title>
-  <link rel="icon" type="image/svg+xml" href="img/favicon.ico" />
-  <link rel="stylesheet" href="css/index.css" />
-  <meta property="og:title" content="reset42 – Open Source Showcase & Debugging mit Stil" />
-  <meta property="og:description" content="reset42 – Embedded & Linux Development" />
-  <meta property="og:image" content="https://reset42.de/img/reset42.svg" />
-  <meta property="og:url" content="https://reset42.de" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="author" content="Andi" />
-  <meta name="description" content="reset42 – Open Source Projekte, Automatisierung und Hardwareentwicklung mit Fokus auf Modularität und IoT." />
-  <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="reset42, Embedded Systems, MicroPython, Raspberry Pi, IoT, Open Source" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050806">
+  <meta name="description" content="RESET42 entwickelt individuelle Software, Systemintegrationen und Automatisierung, die Menschen intuitiv nutzen und sich sauber in bestehende IT integrieren.">
+  <meta name="author" content="RESET42 · Andreas Pirsig">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://reset42.de/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="RESET42 | Software For Humans.">
+  <meta property="og:description" content="Individuelle Software, die Arbeitsabläufe vereinfacht, Systeme verbindet und Menschen intuitiv nutzen können.">
+  <meta property="og:url" content="https://reset42.de/">
+  <meta property="og:image" content="https://reset42.de/assets/og-reset42.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>RESET42 | Software For Humans.</title>
+  <link rel="icon" href="assets/reset42-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script src="assets/boot.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
 </head>
 <body>
-  <!-- Burger-Menü -->
-  <div class="burger-menu" aria-label="Seiten-Navigation">
-    <input type="checkbox" id="menu-toggle" />
-    <label for="menu-toggle" class="menu-icon" aria-label="Menü öffnen">☰</label>
-    <nav class="menu" aria-label="Navigation">
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#projekte">OpenSource Showcase</a></li>
-        <li><a href="#vision">Vision</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
-      </ul>
-    </nav>
-  </div>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-  <div class="language-toggle">
-    <button onclick="setLanguage('de')">🇩🇪</button>
-    <button onclick="setLanguage('en')">🇬🇧</button>
-  </div>
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="RESET42 Startseite">
+        <img src="assets/reset42-compact.svg" alt="RESET42" width="220" height="55">
+      </a>
 
-  <div class="page">
-    <section id="home" class="hero">
-      <div class="logo-line">
-        <img src="img/reset42.svg" alt="reset42 Logo" class="logo">
-        <span class="cursor cursor--logo" aria-hidden="true"></span>
-      </div>
-      <div class="badge-row">
-        <span class="pill pill-green">Labs</span>
-        <span class="pill">IoT</span>
-        <span class="pill pill-pink">Open Source</span>
-      </div>
-      <hr class="showcase-divider" />
-      <h2 class="showcase-title">Open Source Showcase</h2>
-      <div class="claim" id="claim-de">Werkzeuge für Embedded, Automatisierung und offene Ökosysteme – für Entwickler, Maker und Integratoren.</div>
-      <div class="claim" id="claim-en" style="display:none;">Tech-Driven tools for embedded, automation and open ecosystems — built for engineers, makers and integrators.</div>
-    </section>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+        <span class="sr-only">Navigation öffnen</span>
+        <span></span><span></span><span></span>
+      </button>
 
-    <section id="projekte" class="section-card">
-      <div class="section-header">
-        <h3 class="section-title">Aktuelle Builds</h3>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
-    </section>
+      <nav id="primary-nav" class="primary-nav" aria-label="Hauptnavigation" data-nav>
+        <a href="#haltung" data-i18n="nav_philosophy">Haltung</a>
+        <a href="#leistungen" data-i18n="nav_services">Was wir tun</a>
+        <a href="#projekte" data-i18n="nav_projects">Projekte</a>
+        <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
+      </nav>
 
-    <div class="showcase-vision-btn-wrapper" id="vision">
-      <button class="vision_btn" id="vision-btn" onclick="showVision()">🚀 Vision & Ausblick</button>
-    </div>
-
-    <section id="kontakt" class="section-card">
-      <div class="section-header">
-        <h3 class="section-title">Kontakt & Links</h3>
-      </div>
-      <div class="icons">
-        <a href="https://x.com/reset_42_de" target="_blank" title="X / @reset_42_de">
-          <img src="img/x_logo.svg" alt="X Logo" width="32" height="32" />
-        </a>
-        <a href="https://instagram.com/reset_42_de" target="_blank" title="Instagram / @reset_42_de">
-          <img src="img/insta_logo.svg" alt="Instagram Logo" width="32" height="32" />
-        </a>
-        <a href="https://github.com/reset42" target="_blank" title="GitHub / reset42">
-          <img src="img/github-mark-white.svg" alt="GitHub Logo" width="32" height="32" />
-        </a>
-      </div>
-      <div class="contact">
-        Kontakt: <a href="mailto:info@reset42.de">info@reset42.de</a>
-      </div>
-      <div class="legal-row">
-        <button onclick="loadModal('impressum')">Impressum</button> |
-        <button onclick="loadModal('datenschutz')">Datenschutz</button><br>
-        reset42 ist ein technisches Frühphasenprojekt mit Startup-Charakter, aktuell noch ohne kommerzielle Angebote.<br>
-        Keine Cookies. Kein Tracking.
-      </div>
-    </section>
-  </div>
-
-  <div id="visionModal" class="modal" onclick="hideVision()">
-    <div class="modal-content" onclick="event.stopPropagation()">
-      <span class="close-modal" onclick="hideVision()">&times;</span>
-      <div id="vision-de">
-        <h2>reset42 – Vision & Ausblick</h2>
-        <ul class="vision-list">
-          <li>🏠 Heimautomatisierung: Licht, Sensoren, Aktoren, Energieüberwachung, Systemintegration & Schnittstellen zu bestehenden Systemen</li>
-          <li>🌱 Gewächshaussteuerung: Klima, Licht, Bodenfeuchte, Aktoren uvm.</li>
-          <li>🔌 Embedded-Entwicklung & Systemintegration: Mikroprozessorsteuerung, Go, TinyGo, C, Python, Micropython, Webfrontends</li>
-          <li>🌐 Schnittstellen: MQTT, REST, WebSocket, Bluetooth, BLE, RS485, JSON</li>
-          <li>🚰 Plattformunabhängigkeit: lokale Systeme, Open-Source-freundlich</li>
-        </ul>
-        <p><em>Hinweis: reset42 ist aktuell (noch) kein Unternehmen und bietet keine Leistungen an. Es handelt sich um ein technisches Frühphasenprojekt mit Startup-Charakter.</em></p>
-      </div>
-      <div id="vision-en" style="display:none">
-        <h2>reset42 – Vision & Outlook</h2>
-        <ul class="vision-list">
-          <li>🏠 Home automation: lighting, sensors, actuators, energy monitoring, system integration & interfaces to existing systems</li>
-          <li>🌱 Greenhouse control: climate, lighting, soil moisture, actuators, and more</li>
-          <li>🔌 Embedded development & system integration: microcontroller programming, Go, TinyGo, C, Python, Micropython, web frontends</li>
-          <li>🌐 Interfaces: MQTT, REST, WebSocket, Bluetooth, BLE, RS485, JSON</li>
-          <li>🚰 Platform independence: local systems, open-source friendly</li>
-        </ul>
-        <p><em>Note: reset42 is not (yet) a company and does not offer any services. This is an early-stage technical project with a startup character.</em></p>
+      <div class="language-switch" aria-label="Sprache wählen">
+        <button type="button" class="lang-btn is-active" data-lang-button="de" aria-pressed="true">DE</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang-button="en" aria-pressed="false">EN</button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <script>
-    const cardHtml = {
-      de: [
-        `<h3>🌱 (r42) Gardensensor</h3>
-         <p>µPython basierte Sensoreinheit mit MQTT & Logging. Optimiert für Raspberry Pi Pico W.</p>
-         <a href="https://github.com/reset42/r42_Gardensensor_MicroPython" target="_blank">🔗 GitHub</a>`,
-        `<h3>⚡ Go4-HP-90EPC</h3>
-         <p>Plattformunabhängiges Go-Tool mit Web-UI für Live-Anzeige & Logging vom HP-90EPC Multimeter (seriell).</p>
-         <a href="https://github.com/reset42/Go4-HP-90EPC" target="_blank">🔗 GitHub</a>`
-      ],
-      en: [
-        `<h3>🌱 (r42) Gardensensor</h3>
-         <p>µPython-based sensor unit with MQTT & logging. Optimized for Raspberry Pi Pico W.</p>
-         <a href="https://github.com/reset42/r42_Gardensensor_MicroPython" target="_blank">🔗 GitHub</a>`,
-        `<h3>⚡ Go4-HP-90EPC</h3>
-         <p>Cross-platform Go tool with a clean web UI for live reading & logging from the HP-90EPC multimeter (serial).</p>
-         <a href="https://github.com/reset42/Go4-HP-90EPC" target="_blank">🔗 GitHub</a>`
-      ]
-    };
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
 
-    function loadCards(lang) {
-      const container = document.getElementById('project-grid');
-      container.innerHTML = '';
-      const cards = cardHtml[lang === 'de' ? 'de' : 'en'];
-      cards.forEach(html => {
-        const div = document.createElement('div');
-        div.classList.add('project-card');
-        div.innerHTML = html;
-        container.appendChild(div);
-      });
-    }
+      <div class="shell hero-inner">
+        <div class="hero-brand reveal">
+          <img src="assets/reset42-hero.svg" alt="RESET42 — Software For Humans." width="720" height="390">
+        </div>
+        <div class="hero-brand-glow" aria-hidden="true"></div>
+        <h1 class="reveal" data-i18n="hero_title">Wir beginnen mit dem Menschen, nicht mit der Funktion.</h1>
+        <p class="hero-copy reveal" data-i18n="hero_copy">
+          Sie zeigen uns, was besser funktionieren soll. Wir entwickeln das passende Werkzeug.
+        </p>
 
-    function setLanguage(lang) {
-      document.getElementById('vision-de').style.display = lang === 'de' ? 'block' : 'none';
-      document.getElementById('vision-en').style.display = lang === 'en' ? 'block' : 'none';
-      document.getElementById('vision-btn').textContent =
-        lang === 'de' ? '🚀 Vision & Ausblick' : '🚀 Vision & Outlook';
-      document.getElementById('claim-de').style.display = lang === 'de' ? 'block' : 'none';
-      document.getElementById('claim-en').style.display = lang === 'en' ? 'block' : 'none';
-      loadCards(lang);
-    }
+        <div class="hero-actions reveal">
+          <a class="button button-primary" href="#kontakt" data-i18n="hero_cta_primary">Projekt besprechen</a>
+          <a class="button button-quiet" href="#haltung" data-i18n="hero_cta_secondary">Unsere Haltung</a>
+        </div>
 
-    function loadModal(type) {
-      const modal = document.getElementById('legalModal');
-      const content = document.getElementById('legalContent');
-      content.innerHTML = 'Lade Inhalt...';
-      const url = type === 'impressum' ? 'html/impressum.html' : 'html/datenschutz.html';
-      fetch(url)
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.text();
-        })
-        .then(html => {
-          content.innerHTML = html;
-          modal.style.display = 'flex';
-          requestAnimationFrame(() => modal.classList.add('show'));
-        })
-        .catch(err => {
-          content.innerHTML = '<p style="color: red;">Fehler beim Laden des Inhalts.</p>';
-          modal.style.display = 'flex';
-          requestAnimationFrame(() => modal.classList.add('show'));
-          console.error(err);
-        });
-    }
+        <div class="intent-line reveal" aria-label="Arbeitsprinzip">
+          <div><span data-i18n="intent_1_label">Sie</span><strong data-i18n="intent_1">Wunsch</strong></div>
+          <svg viewBox="0 0 100 16" aria-hidden="true"><path d="M2 8h88M82 2l8 6-8 6"/></svg>
+          <div><span data-i18n="intent_2_label">Wir</span><strong data-i18n="intent_2">Umsetzung</strong></div>
+          <svg viewBox="0 0 100 16" aria-hidden="true"><path d="M2 8h88M82 2l8 6-8 6"/></svg>
+          <div><span data-i18n="intent_3_label">Gemeinsam</span><strong data-i18n="intent_3">Ergebnis</strong></div>
+        </div>
+      </div>
+    </section>
 
-    function hideLegal() {
-      const modal = document.getElementById('legalModal');
-      modal.classList.remove('show');
-      setTimeout(() => modal.style.display = 'none', 300);
-    }
+    <section class="section section-manifest" id="haltung">
+      <div class="shell manifest-layout">
+        <div class="section-label reveal">
+          <span>01</span>
+          <p data-i18n="manifest_label">Unsere Haltung</p>
+        </div>
 
-    function showVision() {
-      const modal = document.getElementById('visionModal');
-      modal.style.display = 'flex';
-      requestAnimationFrame(() => modal.classList.add('show'));
-    }
+        <div class="manifest-copy">
+          <p class="manifest-lead reveal" data-i18n="manifest_lead">
+            Wenn ein Mensch unsere Software nicht intuitiv versteht, haben wir noch Arbeit vor uns.
+          </p>
 
-    function hideVision() {
-      const modal = document.getElementById('visionModal');
-      modal.classList.remove('show');
-      setTimeout(() => modal.style.display = 'none', 300);
-    }
+          <div class="manifest-body reveal">
+            <p data-i18n="manifest_p1">Wir glauben, dass Technologie dem Menschen dienen sollte – nicht umgekehrt.</p>
+            <p data-i18n="manifest_p2">Deshalb entwickeln wir Software, die sich an Arbeitsabläufe anpasst, statt neue zu erzwingen. Wir beobachten, bevor wir vermuten. Wir vereinfachen, bevor wir erweitern.</p>
+            <p class="manifest-highlight" data-i18n="manifest_p3">Und wir entfernen lieber unnötige Komplexität, als Mitarbeiter auf den Umgang mit unnötig komplexer Software zu schulen.</p>
+            <p data-i18n="manifest_p4">Gute Software lässt Menschen ihre Arbeit erledigen, ohne über die Software nachdenken zu müssen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    setLanguage('de');
-  </script>
+    <section class="section section-services" id="leistungen">
+      <div class="shell narrow-shell">
+        <div class="section-heading centered reveal">
+          <div class="section-label inline centered-label">
+            <span>02</span>
+            <p data-i18n="services_label">Was wir für Sie tun</p>
+          </div>
+          <h2 data-i18n="services_title">Das richtige Werkzeug für den tatsächlichen Ablauf.</h2>
+          <p class="section-intro" data-i18n="services_intro">Nicht mehr Software. Weniger Reibung.</p>
+        </div>
 
-  <div id="legalModal" class="modal" onclick="hideLegal()">
-    <div class="modal-content" onclick="event.stopPropagation()">
-      <span class="close-modal" onclick="hideLegal()">&times;</span>
-      <div id="legalContent">Lade Inhalt...</div>
+        <div class="service-list">
+          <article class="service-row reveal">
+            <span class="service-index">01</span>
+            <h3 data-i18n="service_1_title">Abläufe vereinfachen</h3>
+            <p data-i18n="service_1_copy">Unnötige Schritte, Fehlerquellen und Schulungsaufwand reduzieren.</p>
+          </article>
+          <article class="service-row reveal">
+            <span class="service-index">02</span>
+            <h3 data-i18n="service_2_title">Systeme verbinden</h3>
+            <p data-i18n="service_2_copy">Vorhandene Software, Daten und Geräte sinnvoll zusammenführen.</p>
+          </article>
+          <article class="service-row reveal">
+            <span class="service-index">03</span>
+            <h3 data-i18n="service_3_title">Passende Werkzeuge entwickeln</h3>
+            <p data-i18n="service_3_copy">Browser, Desktop, Server oder Embedded – die Form folgt der Aufgabe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-principles" id="prinzipien">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <div class="section-label inline">
+            <span>03</span>
+            <p data-i18n="principles_label">Wie wir arbeiten</p>
+          </div>
+          <h2 data-i18n="principles_title">Vier Prinzipien. Ruhig konsequent.</h2>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card reveal">
+            <div class="principle-number">01</div>
+            <h3 data-i18n="principle_1_title">Wunsch vor Funktion</h3>
+            <p data-i18n="principle_1_copy">Zuerst verstehen wir, was ein Mensch erreichen möchte.</p>
+          </article>
+          <article class="principle-card reveal">
+            <div class="principle-number">02</div>
+            <h3 data-i18n="principle_2_title">Ein Werkzeug, eine Aufgabe</h3>
+            <p data-i18n="principle_2_copy">Modulare Lösungen statt einer Oberfläche für alles.</p>
+          </article>
+          <article class="principle-card reveal">
+            <div class="principle-number">03</div>
+            <h3 data-i18n="principle_3_title">Bekanntes vereinfachen</h3>
+            <p data-i18n="principle_3_copy">Erlernte Bedienkonzepte respektieren und unnötige Schritte entfernen.</p>
+          </article>
+          <article class="principle-card reveal">
+            <div class="principle-number">04</div>
+            <h3 data-i18n="principle_4_title">Offen integrierbar</h3>
+            <p data-i18n="principle_4_copy">Klare Schnittstellen statt geschlossener Inseln.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-infrastructure" id="it">
+      <div class="shell infrastructure-panel reveal">
+        <div class="infrastructure-copy">
+          <div class="section-label inline compact-label">
+            <span>04</span>
+            <p data-i18n="it_label">Für Ihre IT</p>
+          </div>
+          <h2 data-i18n="it_title">Offen für Ihre Infrastruktur.</h2>
+          <p data-i18n="it_copy">Modular, dokumentiert und über klare Schnittstellen integrierbar – lokal, hybrid oder cloudbasiert.</p>
+          <div class="trust-row" aria-label="Technische Eigenschaften">
+            <span data-i18n="trust_1">Klare APIs</span>
+            <span data-i18n="trust_2">Plattformübergreifend</span>
+            <span data-i18n="trust_3">Dokumentiert</span>
+            <span data-i18n="trust_4">Keine unnötige Bindung</span>
+          </div>
+        </div>
+
+        <details class="technical-details">
+          <summary data-i18n="it_details_summary">Technische Grundsätze ansehen</summary>
+          <div class="technical-grid">
+            <div><strong data-i18n="it_detail_1_title">Lose gekoppelt</strong><p data-i18n="it_detail_1_copy">Komponenten lassen sich gezielt warten, austauschen und erweitern.</p></div>
+            <div><strong data-i18n="it_detail_2_title">Passend bereitgestellt</strong><p data-i18n="it_detail_2_copy">Browser, Desktop, Server oder Embedded – nach Umgebung, nicht nach Dogma.</p></div>
+            <div><strong data-i18n="it_detail_3_title">Nachvollziehbar betrieben</strong><p data-i18n="it_detail_3_copy">Logging, Datenexport, Rollen, Backups und Sicherheit passend zum Einsatz.</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section section-proof" id="projekte">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <div class="section-label inline">
+            <span>05</span>
+            <p data-i18n="projects_label">Aus Prinzip wird Praxis</p>
+          </div>
+          <h2 data-i18n="projects_title">Lösungen, die im Alltag bestehen.</h2>
+          <p class="section-intro" data-i18n="projects_intro">Technik bleibt Werkzeug. Das Ergebnis zählt.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-card-featured reveal">
+            <div class="project-topline">
+              <span class="project-state" data-i18n="project_label_state">Praxisprojekt</span>
+              <span class="project-type">Go · REST · DPL</span>
+            </div>
+            <h3>Stock &amp; Pack Label Suite</h3>
+            <p class="project-summary" data-i18n="project_label_summary">Etikettendruck, ohne Drucksoftware bedienen zu müssen.</p>
+            <dl class="project-facts">
+              <div><dt data-i18n="project_wish">Wunsch</dt><dd data-i18n="project_label_wish">Scannen. Etikett erhalten. Fertig.</dd></div>
+              <div><dt data-i18n="project_solution">Lösung</dt><dd data-i18n="project_label_solution">Scannerzentrierte Bedienung und modulare Druckpfade.</dd></div>
+            </dl>
+            <div class="project-result"><span data-i18n="project_result">Ergebnis</span><strong data-i18n="project_label_result">Produktiv an drei Arbeitsstationen.</strong></div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-topline">
+              <span class="project-state" data-i18n="project_open_source">Open Source</span>
+              <span class="project-type">MicroPython · Pico W</span>
+            </div>
+            <h3>(r42) Gardensensor</h3>
+            <p class="project-summary" data-i18n="project_garden_summary">Lokale Sensordaten für Garten und Gewächshaus.</p>
+            <a class="project-link" href="https://github.com/reset42/r42_Gardensensor_MicroPython" target="_blank" rel="noreferrer" data-i18n="view_github">Auf GitHub ansehen</a>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-topline">
+              <span class="project-state" data-i18n="project_open_source">Open Source</span>
+              <span class="project-type">Go · Serial · Web UI</span>
+            </div>
+            <h3>Go4-HP-90EPC</h3>
+            <p class="project-summary" data-i18n="project_meter_summary">Messwerte sichtbar machen, ohne das Protokoll dahinter bedienen zu müssen.</p>
+            <a class="project-link" href="https://github.com/reset42/Go4-HP-90EPC" target="_blank" rel="noreferrer" data-i18n="view_github">Auf GitHub ansehen</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="kontakt">
+      <div class="shell contact-panel reveal">
+        <div>
+          <p class="contact-kicker">RESET42 | Software For Humans.</p>
+          <h2 data-i18n="contact_title">Was soll besser funktionieren?</h2>
+          <p data-i18n="contact_copy">Zeigen Sie uns den Ablauf, das Problem oder die Idee. Den technischen Weg übernehmen wir.</p>
+          <span class="availability" data-i18n="availability">Offen für ausgewählte Projektanfragen.</span>
+        </div>
+        <div class="contact-actions">
+          <a class="button button-primary" href="mailto:info@reset42.de?subject=Projektanfrage%20an%20RESET42" data-i18n="contact_cta">Projekt anfragen</a>
+          <a class="button button-quiet" href="https://github.com/reset42" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <img src="assets/reset42-compact.svg" alt="RESET42" width="180" height="45">
+        <p>Software For Humans.</p>
+      </div>
+      <div class="footer-meta">
+        <p data-i18n="footer_note">RESET42 prüft Projektanfragen individuell. Kommerzielle Zusammenarbeit erfolgt nach verbindlicher Abstimmung.</p>
+        <p data-i18n="footer_privacy_note">Keine Cookies. Kein Tracking.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:info@reset42.de">Kontakt</a>
+        <a href="impressum.html" data-i18n="footer_imprint">Impressum</a>
+        <a href="datenschutz.html" data-i18n="footer_privacy">Datenschutz</a>
+      </div>
     </div>
-  </div>
+  </footer>
 </body>
 </html>
